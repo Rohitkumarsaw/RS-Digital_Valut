@@ -1,0 +1,205 @@
+:root {
+    --bg-base: #eef4fc;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.50);
+    --glass-hover: rgba(255, 255, 255, 0.68);
+    --glass-border: rgba(15, 23, 42, 0.12);
+    --glass-specular: rgba(255, 255, 255, 0.90);
+    --nav-bg: rgba(255, 255, 255, 0.50);
+    --input-bg: rgba(255, 255, 255, 0.50);
+    --subtle-btn: rgba(15, 23, 42, 0.06);
+    --subtle-btn-hover: rgba(15, 23, 42, 0.12);
+    --divider: rgba(15, 23, 42, 0.09);
+    --card-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --accent-primary: #22d3ee;
+    --accent-secondary: #a855f7;
+    --accent-rgb: 34, 211, 238;
+    --accent-rgb2: 168, 85, 247;
+}
+
+html.dark {
+    --bg-base: #030305;
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(18, 20, 32, 0.50);
+    --glass-hover: rgba(26, 30, 48, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-specular: rgba(255, 255, 255, 0.34);
+    --nav-bg: rgba(15, 17, 28, 0.50);
+    --input-bg: rgba(18, 20, 32, 0.50);
+    --subtle-btn: rgba(255, 255, 255, 0.07);
+    --subtle-btn-hover: rgba(255, 255, 255, 0.15);
+    --divider: rgba(255, 255, 255, 0.10);
+    --card-shadow: 0 10px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Dynamic Accent Light Mesh */
+.bg-mesh {
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(var(--accent-rgb), 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(var(--accent-rgb2), 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(var(--accent-rgb), 0.16) 0%, transparent 46%),
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    background-attachment: fixed;
+}
+
+/* Dynamic Accent Dark Pitch OLED Mesh */
+html.dark .bg-mesh {
+    background-color: #030305;
+    background-image:
+        radial-gradient(circle at 10% 12%, rgba(var(--accent-rgb), 0.30) 0%, transparent 38%),
+        radial-gradient(circle at 90% 15%, rgba(var(--accent-rgb2), 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(var(--accent-rgb), 0.16) 0%, transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    background-attachment: fixed;
+}
+
+/* Dynamic Accent Gradient Buttons & Badges */
+.accent-gradient {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+    box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.28);
+}
+
+.accent-text {
+    color: var(--accent-primary) !important;
+}
+
+/* 50% Transparent Premium Liquid Glass Card */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-specular);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.glass-card:hover {
+    background: var(--glass-hover);
+    border-color: rgba(var(--accent-rgb), 0.6);
+}
+
+html.dark .glass-card:hover {
+    box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* 50% Transparent Rounded Floating Liquid Glass Header & Menus */
+.glass-nav {
+    background: var(--nav-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-specular);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+/* Liquid Glass Input */
+.glass-input {
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-specular);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+.glass-input:focus {
+    border-color: rgba(var(--accent-rgb), 0.8);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.20);
+}
+
+.text-adaptive-primary { color: var(--text-primary); }
+.text-adaptive-secondary { color: var(--text-secondary); }
+.text-adaptive-muted { color: var(--text-muted); }
+
+.btn-subtle {
+    background: var(--subtle-btn);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+.btn-subtle:hover {
+    background: var(--subtle-btn-hover);
+}
+
+.border-adaptive {
+    border-color: var(--divider);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+.item-recovered {
+    opacity: 0.52;
+    border-color: rgba(16, 185, 129, 0.55) !important;
+}
+.item-recovered .item-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+#toast {
+    background: var(--glass-hover);
+    color: var(--text-primary);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Floating iOS Style Bottom Dock */
+.ios-dock {
+    background: var(--nav-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-specular);
+    box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.35),
+        0 0 24px rgba(var(--accent-rgb), 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+.dock-item {
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.dock-item.active {
+    background: rgba(var(--accent-rgb), 0.18);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 767px) {
+    body.has-dock { padding-bottom: 5.5rem; }
+    #toast { bottom: 5.5rem !important; }
+}
