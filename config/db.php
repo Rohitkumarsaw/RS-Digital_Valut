@@ -3,20 +3,21 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Localhost vs Live Hosting (InfinityFree) Auto-Switch
-$isLocal = in_array($_SERVER['HTTP_HOST'] ?? 'localhost', ['localhost', '127.0.0.1', 'localhost:8000', '127.0.0.1:8000']) || php_sapi_name() === 'cli';
+$hostName = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$isLocal = in_array($hostName, ['localhost', '127.0.0.1', 'localhost:8000', '127.0.0.1:8000'], true) || PHP_SAPI === 'cli';
 
 if ($isLocal) {
+    // Local Zorin OS MySQL Configuration
     $db_host = '127.0.0.1';
     $db_name = 'digital_vault';
-    $db_user = 'vault_user';
-    $db_pass = 'Vault@2026';
+    $db_user = 'root';
+    $db_pass = '';
 } else {
-    // Live hosting credentials (baad mein deploy karte waqt update karein)
-    $db_host = 'sqlXXX.infinityfree.com';
-    $db_name = 'if0_XXXXXXX_vault';
-    $db_user = 'if0_XXXXXXX';
-    $db_pass = 'YOUR_LIVE_PASSWORD';
+    // InfinityFree Live Hosting Configuration (Apna DB Name aur vPanel Password yahan bharein)
+    $db_host = 'sql106.infinityfree.com';
+    $db_name = 'if0_43681371_vault';
+    $db_user = 'if0_43681371';
+    $db_pass = 'YOUR_INFINITYFREE_VPANEL_PASSWORD';
 }
 
 try {
@@ -32,21 +33,21 @@ try {
     );
 } catch (PDOException $e) {
     http_response_code(500);
-    die("Database Connection Error: " . htmlspecialchars($e->getMessage()));
+    die("Database connection failed. Please check config/db.php credentials.");
 }
 
 function getSiteTitle(PDO $pdo): string {
     try {
         $stmt = $pdo->query("SELECT site_title FROM admins LIMIT 1");
         $row = $stmt->fetch();
-        return $row['site_title'] ?? 'RS Digital Vault';
+        return $row && !empty($row['site_title']) ? $row['site_title'] : 'RS Digital Vault';
     } catch (Exception $e) {
         return 'RS Digital Vault';
     }
 }
 
 function isAdminLoggedIn(): bool {
-    return isset($_SESSION['vault_admin_id']) && !empty($_SESSION['vault_admin_id']);
+    return !empty($_SESSION['vault_admin_id']);
 }
 
 function requireAdmin(): void {
@@ -55,4 +56,3 @@ function requireAdmin(): void {
         exit;
     }
 }
-?>
