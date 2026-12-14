@@ -11,4 +11,3 @@ A lightweight, self-hosted **Social & Dev Account Backup Hub** built with **PHP 
 ## Setup
 1. Import `database/digital_vault_final.sql` into MySQL.
 2. Update database credentials in `config/db.php`.
-3. Default Admin login: `rohit` / `password` (change immediately via `admin/settings.php`).
